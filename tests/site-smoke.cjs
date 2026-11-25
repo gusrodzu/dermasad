@@ -78,9 +78,9 @@ assert.ok(views.playa.includes('Consultar por WhatsApp'), 'Contacto directo en h
 
 // UI Bundle 05: estabilidad de layout y carga progresiva
 assert.ok(html.includes('name="robots" content="noindex, nofollow"'),'El staging debe impedir su indexación');
-assert.ok(html.includes('styles.css?v=20261113-b05'),'CSS versionado para evitar caché obsoleta');
-assert.ok(html.includes('design-system.css?v=20261113-b05'),'Capa visual versionada');
-assert.ok(html.includes('script.js?v=20261113-b05'),'JavaScript versionado');
+assert.ok(html.includes('styles.css?v=20261125-b06'),'CSS versionado para evitar caché obsoleta');
+assert.ok(html.includes('design-system.css?v=20261125-b06'),'Capa visual versionada');
+assert.ok(html.includes('script.js?v=20261125-b06'),'JavaScript versionado');
 assert.ok(html.includes('fonts.googleapis.com/css2?family='),'Carga de fuentes iniciada en HTML');
 const oldStyles=fs.readFileSync(path.join(root,'styles.css'),'utf8');
 assert.ok(!oldStyles.trimStart().startsWith('@import'),'No bloquear CSS con @import de fuentes');
