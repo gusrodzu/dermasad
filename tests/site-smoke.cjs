@@ -67,6 +67,10 @@ assert.ok(source.includes('window.innerWidth>1199'), 'Breakpoints sincronizados 
 assert.ok(views.monterrey.includes('monterrey-acceso-interior.webp'), 'Ubicación Monterrey con foto real');
 assert.ok(views.playa.includes('galeria-acceso.webp'), 'Ubicación Playa del Carmen con foto real');
 assert.ok(!views.playa.includes('class="map-placeholder"'), 'Sin marcador de ubicación ficticio');
+assert.ok(!views.playa.includes('Revisión preventiva'),'El bloque preventivo no debe aparecer en Playa del Carmen');
+assert.ok(!views.playa.includes('Revisión de lunares y exposición solar'),'Sección de exposición solar eliminada');
+assert.ok(!views.playa.includes('Imagen ilustrativa de atención'),'No incluir imagen de relleno en Playa del Carmen');
+assert.ok(!source.includes('function placeholder('),'Eliminar componentes ilustrativos obsoletos');
 assert.ok(!views.monterrey.includes('Referencia desde'), 'No publicar precios orientativos sin validar');
 assert.ok(views.monterrey.includes('Precio y disponibilidad a confirmar con la sede'), 'Mensaje de precio claro');
 assert.ok(views.playa.includes('Consultar por WhatsApp'), 'Contacto directo en hero');
