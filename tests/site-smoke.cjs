@@ -56,7 +56,16 @@ assert.ok(decodeURIComponent(api.whatsappUrl('monterrey','Quiero consultar acné
 assert.ok(api.photoDialog().includes('photo-dialog-next'),'Modal de galería');
 assert.ok(html.includes('design-system.css'),'CSS activo en HTML');
 assert.ok(deployment.includes('design-system.css'),'CSS desplegado por cPanel');
-assert.ok(deployment.includes('dermasad-preview'),'Destino de pruebas');
+const productionBranch=deployment.includes('DEPLOYPATH=$HOME/public_html/')&&!deployment.includes('dermasad-preview');
+if(productionBranch){
+  assert.ok(html.includes('name="robots" content="index, follow"'),'El dominio debe permitir indexación');
+  assert.ok(html.includes('rel="canonical" href="https://doctorcarlosjavierassad.com/"'),'Canonical del dominio correcto');
+  assert.ok(!html.includes('noindex'),'No publicar noindex en producción');
+  assert.ok(deployment.includes('test ! -f "$DEPLOYPATH/wp-config.php"'),'Protección frente a WordPress existente');
+} else {
+  assert.ok(deployment.includes('dermasad-preview'),'Destino de pruebas');
+  assert.ok(html.includes('name="robots" content="noindex, nofollow"'),'El staging debe impedir su indexación');
+}
 assert.equal((css.match(/{/g)||[]).length,(css.match(/}/g)||[]).length,'CSS desbalanceado');
 // UI Bundle 04: header adaptable, composición y contenido veraz
 assert.ok(css.includes('@media(max-width:1199px)'), 'Breakpoint tablet del encabezado');
@@ -77,7 +86,6 @@ assert.ok(views.playa.includes('Consultar por WhatsApp'), 'Contacto directo en h
 
 
 // UI Bundle 05: estabilidad de layout y carga progresiva
-assert.ok(html.includes('name="robots" content="noindex, nofollow"'),'El staging debe impedir su indexación');
 assert.ok(html.includes('styles.css?v=20261125-b06'),'CSS versionado para evitar caché obsoleta');
 assert.ok(html.includes('design-system.css?v=20261125-b06'),'Capa visual versionada');
 assert.ok(html.includes('script.js?v=20261125-b06'),'JavaScript versionado');
@@ -96,4 +104,4 @@ for(const [viewName,markup] of Object.entries(views)){
 assert.ok(source.includes('prefersReducedMotion'),'Desplazamiento accesible y motion-safe');
 assert.ok(css.includes('@media(hover:none)'),'Evitar hover persistente en dispositivos táctiles');
 
-console.log('✓ Dermassad smoke tests: 5 vistas, enlaces, assets, WhatsApp, modal y staging');
+console.log('✓ Dermassad smoke tests: vistas, imágenes, WhatsApp y entorno '+(productionBranch?'dominio':'staging'));
