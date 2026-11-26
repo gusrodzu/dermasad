@@ -1,9 +1,9 @@
 name: Dermassad · Static Site QA
 on:
   push:
-    branches: [main]
+    branches: [main, 'deploy/doctorcarlosjavierassad']
   pull_request:
-    branches: [main]
+    branches: [main, 'deploy/doctorcarlosjavierassad']
 permissions:
   contents: read
 jobs:
