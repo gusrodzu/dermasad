@@ -1,8 +1,13 @@
 ---
+# Rama de despliegue exclusivo para doctorcarlosjavierassad.com
+# PRECONDICIÓN: confirmar en cPanel > Dominios que su raíz documental es public_html.
+# Esta rama no cambia la configuración de main (staging).
 deployment:
   tasks:
-    - export DEPLOYPATH=$HOME/public_html/dermasad-preview/
-    - /bin/mkdir -p "$DEPLOYPATH"
+    - export DEPLOYPATH=$HOME/public_html/
+    - /bin/test -d "$DEPLOYPATH"
+    - /bin/test ! -f "$DEPLOYPATH/wp-config.php"
+    - /bin/test ! -f "$DEPLOYPATH/index.php"
     - /bin/mkdir -p "$DEPLOYPATH/assets"
     - /bin/cp index.html styles.css design-system.css script.js "$DEPLOYPATH"
     - /usr/bin/find assets -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.svg' \) -exec /bin/cp '{}' "$DEPLOYPATH/assets/" \;
