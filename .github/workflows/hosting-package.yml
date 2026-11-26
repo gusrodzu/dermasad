@@ -1,0 +1,34 @@
+name: Dermassad · ZIP para subir a cPanel
+
+on:
+  push:
+    branches: ['deploy/doctorcarlosjavierassad']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Empaquetar sitio completo
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener archivos de la rama del dominio
+        uses: actions/checkout@v4
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verificar JavaScript y componentes
+        run: |
+          node --check script.js
+          node tests/site-smoke.cjs
+      - name: Crear carpeta de sitio para alojamiento
+        run: node scripts/build-hosting-package.mjs
+      - name: Publicar ZIP descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: dermassad-doctorcarlosjavierassad-hosting
+          path: hosting-dist/
+          if-no-files-found: error
+          retention-days: 30
