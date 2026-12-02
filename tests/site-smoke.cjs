@@ -50,6 +50,10 @@ for(const [name,markup] of Object.entries(views)){
 assert.ok(views.monterrey.includes('monterrey-sala-espera.webp'),'Fotos de Monterrey');
 assert.ok(views.playa.includes('galeria-espera.webp'),'Fotos de Playa del Carmen');
 assert.ok(views.especialista.includes('Recertificado en 2024'),'Trayectoria profesional');
+assert.ok(views.inicio.includes('src="./assets/ALB08247.png"'),'El home usa el retrato editorial seleccionado');
+assert.ok(!views.inicio.includes('src="./assets/doctor-home.png"'),'No regresar a la imagen circular con logo');
+assert.ok(!views.inicio.includes('class="portrait-backdrop"'),'El retrato del home no incluye arco decorativo');
+assert.ok(css.includes('home-portrait-editorial'),'Estilos del hero editorial presentes');
 assert.ok(api.whatsappUrl('monterrey','Hola').includes('5218182549000'),'WhatsApp Monterrey');
 assert.ok(api.whatsappUrl('playa-del-carmen','Hola').includes('529844622404'),'WhatsApp Playa del Carmen');
 assert.ok(decodeURIComponent(api.whatsappUrl('monterrey','Quiero consultar acné')).includes('acné'),'Mensaje contextual');
@@ -86,9 +90,9 @@ assert.ok(views.playa.includes('Consultar por WhatsApp'), 'Contacto directo en h
 
 
 // UI Bundle 05: estabilidad de layout y carga progresiva
-assert.ok(html.includes('styles.css?v=20261125-b06'),'CSS versionado para evitar caché obsoleta');
-assert.ok(html.includes('design-system.css?v=20261125-b06'),'Capa visual versionada');
-assert.ok(html.includes('script.js?v=20261125-b06'),'JavaScript versionado');
+assert.ok(html.includes('styles.css?v=20261202-editorial'),'CSS versionado para evitar caché obsoleta');
+assert.ok(html.includes('design-system.css?v=20261202-editorial'),'Capa visual versionada');
+assert.ok(html.includes('script.js?v=20261202-editorial'),'JavaScript versionado');
 assert.ok(html.includes('fonts.googleapis.com/css2?family='),'Carga de fuentes iniciada en HTML');
 const oldStyles=fs.readFileSync(path.join(root,'styles.css'),'utf8');
 assert.ok(!oldStyles.trimStart().startsWith('@import'),'No bloquear CSS con @import de fuentes');
