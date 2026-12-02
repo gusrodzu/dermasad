@@ -556,3 +556,109 @@ button,summary{font-family:inherit}
  .nav-link,.back-to-top,.service-request,.wa-contact-link{transition:none!important}
  .gallery-image-button:hover img{transform:none!important}
 }
+
+
+/* Hero editorial premium · Dr. Carlos Javier Assad Morell
+   Fotografía real, sin logotipo sobrepuesto ni círculo promocional. */
+.home-hero{background:#fff;overflow:visible}
+.home-hero .hero-grid{
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  min-height:620px;
+  gap:clamp(35px,5.5vw,88px);
+  align-items:center;
+}
+.home-hero .hero-copy{
+  padding-block:clamp(60px,6.7vw,92px);
+  max-width:670px;
+}
+.home-hero h1{
+  font-size:clamp(3rem,4.55vw,4.6rem);
+  line-height:1.095;
+  letter-spacing:-.055em;
+  max-width:15ch;
+  margin-block:22px 24px;
+}
+.home-hero h1 em{color:var(--ui-primary);font-style:normal}
+.home-hero .hero-description{
+  max-width:51ch;
+  font-size:clamp(1rem,1.1vw,1.1rem);
+  line-height:1.7;
+}
+.home-hero .hero-trust{
+  margin-top:24px;
+  font-size:.82rem;
+  font-weight:700;
+  line-height:1.5;
+}
+.home-hero .home-portrait-editorial{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  align-self:center;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  padding-block:28px;
+  overflow:visible;
+  background:none;
+}
+.home-hero .home-portrait-editorial .portrait-photo-card{
+  position:relative;
+  display:block;
+  box-sizing:border-box;
+  width:min(100%,468px);
+  max-width:100%;
+  height:auto;
+  margin:0;
+  padding:0;
+  aspect-ratio:4/5;
+  overflow:hidden;
+  border:0;
+  border-radius:5px;
+  background:#f6f7f4;
+  box-shadow:0 22px 52px rgba(18,48,65,.085);
+}
+.home-hero .home-portrait-editorial .portrait-image{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:cover;
+  object-position:46% 32%;
+  filter:none;
+  border:0;
+  border-radius:0;
+  clip-path:none;
+  mask:none;
+}
+@media(max-width:1199px){
+  .home-hero .hero-grid{min-height:570px;gap:clamp(24px,4vw,48px)}
+  .home-hero h1{font-size:clamp(2.75rem,5vw,4.1rem)}
+  .home-hero .home-portrait-editorial .portrait-photo-card{width:min(100%,440px)}
+}
+@media(max-width:760px){
+  .home-hero .hero-grid{grid-template-columns:1fr;gap:0;min-height:0}
+  .home-hero .hero-copy{max-width:100%;padding:44px 0 14px}
+  .home-hero h1{font-size:clamp(2.6rem,8.5vw,3.65rem);max-width:16ch}
+  .home-hero .home-portrait-editorial{
+    padding-block:16px 22px;
+    min-height:0;
+    height:auto;
+    max-height:none;
+  }
+  .home-hero .home-portrait-editorial .portrait-photo-card{
+    margin-inline:auto;
+    width:min(100%,480px);
+    aspect-ratio:4/4.4;
+  }
+}
+@media(max-width:420px){
+  .home-hero .hero-copy{padding-top:32px;padding-bottom:12px}
+  .home-hero h1{font-size:clamp(2.35rem,9.5vw,2.85rem);margin:17px 0 20px;max-width:15ch}
+  .home-hero .home-portrait-editorial .portrait-photo-card{width:min(100%,370px)}
+  .home-hero .home-portrait-editorial{padding-block:8px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-hero .home-portrait-editorial .portrait-image{transition:none}
+}
